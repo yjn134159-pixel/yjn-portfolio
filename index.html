@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>一个爱好科技的人</title>
+<meta name="description" content="一个爱好折腾的人：自学的技术栈、做过的东西、正在做的事。" />
+<meta name="robots" content="index, follow" />
+<style>
+  :root{
+    --bg:#06080f;
+    --bg-soft:#0b101c;
+    --line:rgba(120,160,255,.14);
+    --txt:#e8edf9;
+    --txt-dim:#8e9bb8;
+    --cyan:#3ee0ff;
+    --violet:#8b5cf6;
+    --pink:#ff7ad9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+    line-height:1.75;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .aurora span{
+    position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+    animation:float 18s ease-in-out infinite;
+  }
+  .a1{width:520px;height:520px;background:#0a4a8f;top:-160px;left:-120px}
+  .a2{width:460px;height:460px;background:#5b21b6;top:20%;right:-160px;animation-delay:-5s}
+  .a3{width:420px;height:420px;background:#0e7490;bottom:-140px;left:30%;animation-delay:-9s}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(40px,-50px) scale(1.15)}
+  }
+  .grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 20%,#000 0%,transparent 78%);
+    opacity:.55;
+  }
+  main,header,footer{position:relative;z-index:2}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0 60px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(62,224,255,.35);
+    background:rgba(62,224,255,.07);
+    color:var(--cyan);
+    font-size:13px;letter-spacing:.06em;
+    padding:6px 14px;border-radius:999px;margin-bottom:26px;
+    width:fit-content;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  h1{
+    font-size:clamp(36px,6.4vw,68px);
+    line-height:1.14;letter-spacing:-.02em;font-weight:800;
+    background:linear-gradient(100deg,#fff 10%,var(--cyan) 50%,var(--violet) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:18px;
+  }
+  .sub{font-size:clamp(15px,2.2vw,19px);color:var(--txt-dim);max-width:620px}
+  .sub b{color:var(--txt);font-weight:600}
+  .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 26px;border-radius:12px;font-size:15px;font-weight:600;
+    text-decoration:none;transition:.25s;border:1px solid transparent;
+  }
+  .btn-p{background:linear-gradient(120deg,var(--cyan),var(--violet));color:#04121a;box-shadow:0 10px 30px -12px rgba(62,224,255,.7)}
+  .btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 40px -14px rgba(62,224,255,.9)}
+  .btn-s{border-color:rgba(255,255,255,.16);color:var(--txt);background:rgba(255,255,255,.03)}
+  .btn-s:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+
+  section{padding:86px 0}
+  .eyebrow{
+    font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--violet);margin-bottom:12px;font-weight:700;
+  }
+  h2{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.01em;margin-bottom:34px}
+  h2 span{color:var(--txt-dim);font-weight:500;font-size:.62em;margin-left:12px;letter-spacing:0}
+
+  .card{
+    background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:18px;padding:30px;
+    backdrop-filter:blur(12px);
+    transition:.3s;
+  }
+  .card:hover{border-color:rgba(62,224,255,.4);transform:translateY(-4px)}
+  .about p{color:var(--txt-dim);margin-bottom:14px;font-size:15.5px}
+  .about p:last-child{margin-bottom:0}
+  .about strong{color:var(--cyan);font-weight:600}
+
+  .tags{display:flex;flex-wrap:wrap;gap:11px}
+  .tag{
+    padding:9px 18px;border-radius:10px;font-size:14px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.03);color:#c3cee6;
+    transition:.22s;cursor:default;
+  }
+  .tag:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(62,224,255,.08);transform:translateY(-2px)}
+
+  .tl{position:relative;padding-left:30px}
+  .tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--violet),transparent)}
+  .item{position:relative;padding-bottom:34px}
+  .item:last-child{padding-bottom:0}
+  .item::before{
+    content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 12px rgba(62,224,255,.7);
+  }
+  .item h3{font-size:17px;font-weight:700;margin-bottom:5px}
+  .item .time{font-size:13px;color:var(--violet);letter-spacing:.04em;margin-bottom:7px}
+  .item p{font-size:14.5px;color:var(--txt-dim)}
+
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .cl{
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;
+    padding:20px 22px;border-radius:14px;
+    border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.03);transition:.25s;
+  }
+  .cl:hover{border-color:var(--cyan);background:rgba(62,224,255,.07);transform:translateY(-3px)}
+  .cl .ic{font-size:20px;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:rgba(62,224,255,.12);border:1px solid rgba(62,224,255,.25)}
+  .cl .lb{font-size:12px;color:var(--txt-dim);letter-spacing:.1em}
+  .cl .vl{font-size:14.5px;font-weight:600}
+
+  footer{border-top:1px solid rgba(255,255,255,.07);padding:34px 0;text-align:center;color:var(--txt-dim);font-size:13px}
+  footer .rail{display:inline-block;width:26px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));vertical-align:middle;margin:0 10px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:640px){
+    .hero{min-height:auto;padding:70px 0 40px}
+    section{padding:62px 0}
+    .card{padding:22px}
+  }
+</style>
+</head>
+<body>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pill"><i class="dot"></i>TECH ENTHUSIAST</div>
+    <h1>一个爱好科技的人</h1>
+    <p class="sub">
+      喜欢折腾软件和硬件，更喜欢把想法做成<strong>能真正跑起来</strong>的东西。<br />
+      部队待过几年，现在退伍在家，时间比较充裕，正好专心研究技术。<br />
+      从装系统、修驱动，到用 Docker 把 AI 应用跑起来，再到自己写页面——踩过的坑不少，但问题到我手里基本都能拆开、修好、跑通。
+    </p>
+    <div class="btns">
+      <a class="btn btn-p" href="https://github.com/yjn134159-pixel" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        我的 GitHub
+      </a>
+      <a class="btn btn-s" href="#skills">看看我会什么 →</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow reveal">About</div>
+      <h2 class="reveal">关于我<span>一个还在折腾的人</span></h2>
+      <div class="card about reveal">
+        <p>我就是一个<strong>普通的技术爱好者</strong>，没什么天赋，纯粹是好奇心重——看到一个新东西，就想知道它是怎么跑起来的。</p>
+        <p>技术这块基本是自学：从装系统、调注册表这种最土的入门，到后来在 Linux 上搭环境、用 Docker 把一个个应用部署起来，再到现在自己写前端页面。中间踩的坑比走过的路多，但也正因为如此，问题到我手里基本都能<strong>拆开、定位、修好</strong>。</p>
+        <p>现在退伍在家，算是给自己留了一段完整的时间，专心把想学的东西补齐、把想做的作品做出来。业余也喜欢看动画，审美上稍微有点要求。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow reveal">Skills</div>
+      <h2 class="reveal">能做什么<span>边做边补</span></h2>
+      <div class="tags reveal">
+        <span class="tag">Git / GitHub 工作流</span>
+        <span class="tag">HTML · CSS · 响应式页面</span>
+        <span class="tag">Python 基础脚本</span>
+        <span class="tag">Docker 部署</span>
+        <span class="tag">Linux / Windows 运维排错</span>
+        <span class="tag">ComfyUI · 本地 AI 环境</span>
+        <span class="tag">AI 生图 / 生视频工作流</span>
+        <span class="tag">提示词工程</span>
+        <span class="tag">素材剪辑与分镜拆解</span>
+        <span class="tag">文案与内容策划</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="eyebrow reveal">Journey</div>
+      <h2 class="reveal">这一路<span>走得慢，但没停</span></h2>
+      <div class="tl reveal">
+        <div class="item">
+          <div class="time">起点</div>
+          <h3>从“把电脑修好”开始</h3>
+          <p>装系统、换硬件、调驱动、改注册表。没什么高大上的目标，就是想让自己的机器跑得顺一点。</p>
+        </div>
+        <div class="item">
+          <div class="time">进阶</div>
+          <h3>服务器与自托管</h3>
+          <p>接触 Linux 和命令行，学着用 Docker 部署服务，在云主机上把 AI 应用一个个跑通，也顺手把各种报错搞明白。</p>
+        </div>
+        <div class="item">
+          <div class="time">实践</div>
+          <h3>AI 内容创作</h3>
+          <p>生图、生视频、分镜拆解、提示词调优，从想法到成片自己走一遍完整流程，也做过 IP 二创和短内容策划。</p>
+        </div>
+        <div class="item">
+          <div class="time">现在</div>
+          <h3>退伍在家，专心做作品</h3>
+          <p>时间比较充裕，一边补基础，一边把手上的项目做成能拿得出手的东西。这个页面就是其中之一。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="eyebrow reveal">Contact</div>
+      <h2 class="reveal">找到我<span>欢迎交流</span></h2>
+      <div class="contact reveal">
+        <a class="cl" href="https://github.com/yjn134159-pixel" target="_blank" rel="noopener">
+          <span class="ic">⌘</span>
+          <span><span class="lb">GITHUB</span><br /><span class="vl">看我的仓库</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="rail"></span> Built with HTML &amp; CSS · Deployed on GitHub Pages <span class="rail"></span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
